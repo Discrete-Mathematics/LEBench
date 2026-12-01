@@ -1,0 +1,8 @@
+app,test,host1_ratio,host1_verdict,host2_ratio,host2_verdict,agree
+apache,index,0.8279,slower,0.9384,slower,yes
+nginx,index,1.2776,faster,1.0120,unchanged,no
+redis,GET,1.3514,unchanged,0.7823,slower,no
+redis,LRANGE_100 (first 100 elements),1.0754,unchanged,0.7533,unchanged,yes
+redis,RPOP,1.1553,unchanged,0.6964,slower,no
+redis,RPUSH,1.2589,unchanged,0.7752,slower,no
+redis,SPOP,1.1947,unchanged,0.7602,unchanged,yes
