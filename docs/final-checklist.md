@@ -1,16 +1,16 @@
 # Final-week checklist
 
-Last update: 2026-11-26. This file is the group's single source of truth for the
-final submission week (presentation on 1 December 2026).
+Last update: 2026-12-05. This file records the deadlines in the 1 December
+course mail and what is still open after the presentation.
 
 ## Deadlines
 
 | Milestone | Date | Status |
 |---|---|---|
-| Weekly Git check (last one) | Sunday 29 November, 23:59 | upcoming |
-| Presentation | Tuesday 1 December | upcoming |
-| Final report / final repository deadline | per *Presentation Instruction* or TA (not stated in the assignment PDF) | **confirm with TA** |
-| `v1.0` tag | after the very last commit before the final deadline | to do |
+| Weekly Git check | Sunday 29 November, 23:59 | passed |
+| Presentation | Tuesday 1 December | done |
+| Last GitHub check: finalize the code and tag `v1.0` | Sunday 6 December | this commit |
+| Final report | Tuesday 15 December. One English PDF on Moodle. File name is the class section and group number, for example `EX1_Group3.pdf`. No late submission. | open |
 
 TA: 2250025281@student.must.edu.mo — group form:
 <https://v.wjx.cn/vm/rZCQLSE.aspx>
@@ -19,18 +19,15 @@ TA: 2250025281@student.must.edu.mo — group form:
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | Add 孙东旭's line to the contribution statement in both reports, rebuild the PDFs (`make report`) | group |
-| 2 | 邹涵锋 (1240020460) needs at least one substantive commit this week (message with ID + name) | 邹涵锋 |
-| 3 | Obtain the *Presentation Instruction* and check slide format/length against it | group |
-| 4 | Rehearse the 5-minute talk (`docs/talk-script.md`, `report/qa-card.pdf`) | group |
-| 5 | Confirm the exact final submission deadline with the TA | group |
+| 1 | Name the Moodle PDF with the class section and group number from the course group list, and submit the English report by 15 December | group |
+| 2 | Keep `v1.0` on the latest commit after this 6 December check | group |
 
 ## Before the final deadline, in order
 
 1. `make verify && make test` — all seven checks must pass (CI does this on every push).
 2. `make report` — regenerate both PDFs if any `.tex` changed (requires `tectonic` on PATH).
 3. Confirm the report PDF contains the final contribution statement for all four members.
-4. `git tag -a v1.0 -m "CS340 final submission" && git push origin v1.0`
+4. `git tag -a v1.0 -m "CS340 final submission" && git push origin v1.0`. The 6 December check moves this tag onto the latest `master` commit.
 5. Re-check the group form has the correct repository link.
 
 ## What is already done
