@@ -13,14 +13,12 @@ fault-around ablation and the second-host macrobenchmark.
 | C2a | KPTI costs per syscall (§4.1.1) | `getpid`, `fork` with and without `nopti` | getpid 314 vs 295 ns (overlap); fork 93 → 254 µs (disjoint, wrong direction) | **inconclusive**: CPU reports Meltdown "Not affected", KPTI never engages | `results/kernels/4.4.0-210-nopti/` |
 | C2b | Disabled hugepages are a config cause (§4.2.3) | `big munmap`, page faults under `always`/`madvise`/`never` | every pair of intervals overlaps | **not supported** | `results/thp/`, `report/generated/thp_table.tex` |
 | C2c | Fault-around (§4.2.1) | page faults with `fault_around_bytes` 65536 vs 4096, six interleaved runs | every page-fault row stays inside the run-to-run spread | **not supported**: the reduced suite maps 1000 pages and touches one byte, so it cannot exercise the feature | `results/fault-around/`, `docs/fault-around.md` |
-| C2d | Retpoline (§4.1.2) | `select`/`poll`/`epoll` with `spectre_v2=off` on the micro suite | not yet run; the guest reports `Enhanced IBRS`, and a zero `__x86_indirect_thunk` count would mean there is nothing to switch off | **pending** (planned, pre-registered in `docs/claim2-plan.md`) | `results/toggles/` (to be created) |
-| C2e | **Coverage of the eleven causes** | causes actually toggled | **4 of 11 tested** (1, 5, 6*, 7); **6 are testable on this guest**; 5 cannot be tested (3 and 4 need a kernel rebuild; 9, 10 and 11 no longer exist in this kernel line) | **partial by construction**, stated as a limit | `docs/claim2-plan.md` §1 |
+| C2d | Retpoline (§4.1.2) | `select`/`poll`/`epoll` with `spectre_v2=off` on the micro suite | not run. The cgroup boots recorded `indirect_thunks: 60`, so the symbols are present; Enhanced IBRS is also reported | **inconclusive** — the micro comparison was not run | `docs/claim2-plan.md`, `results/toggles/cgroup-on/environment.txt` |
+| C2e | **Coverage of the eleven causes** | causes actually toggled | causes 1, 5, 6 and 7 were run on this guest; 3 and 4 need a kernel rebuild; 9, 10 and 11 are not in this kernel line | **not supported** as a set: the eleven were not all toggled | `docs/claim2-plan.md` §1, `docs/cgroup-note.md` |
+| C2f | Cgroup memory controller slows munmap (Table 3, cause 6) | munmap, controller on vs `cgroup_disable=memory`, three runs each | mid munmap 3670 ± 12 → 5490 ± 79 ns (slower, disjoint); big munmap overlaps | **not supported** | `results/toggles/`, `docs/cgroup-note.md` |
 | C3 | Disabling the causes speeds Redis/Apache/Nginx (§5) | throughput, one kernel, one switch, host 1 | Apache 1580 ± 139 → 1308 ± 24 (slower, disjoint); Nginx 5725 ± 966 → 7314 ± 208 (faster, disjoint); Redis means up, intervals overlap | **not supported** | `results/macro/`, `report/generated/macro_table.tex` |
 | C3′ | Same, second host | same harness, i9-14900HX | the switch speeds Redis on host 1 and slows it on host 2 | **not supported**, and the effect does not transfer | `results/macro-host2/`, `docs/cross-host.md` |
 | EXT | The single-shot `getpid` row measures the clock | per-call ns, 1 vs 1000 calls per sample | 4.0.5: 245 → 129 ns; 4.4.0-210: 314 → 127 ns | **supported** | `results/batching/` |
-
-\* cause 6 (cgroup memory controller) is testable but not yet run; see
-`docs/claim2-plan.md` E2.
 
 ## What the verdicts rest on
 
@@ -37,8 +35,8 @@ fault-around ablation and the second-host macrobenchmark.
 1. That the paper is wrong — only that this guest did not show its effect, and
    for KPTI why it could not.
 2. Anything about Linux 3.0: 3.0.7–3.5.4 never reached sshd.
-3. The eleven-cause ablation as a whole: four causes tested, five untestable
-   here, two (Retpoline, cgroup) planned.
+3. The eleven-cause ablation as a whole. Cgroup memory was measured and is not
+   supported (C2f). The retpoline micro comparison is still not run.
 4. Anything about a server-class machine: 2 vCPU, 4 GB, VirtualBox, and one
    second host for claim 3 only.
 
@@ -50,5 +48,4 @@ fault-around ablation and the second-host macrobenchmark.
 * C3 → "Apache got slower and Nginx faster; on a second host Redis flips direction."
 * EXT → "Batching a thousand calls halves the number, which is what a
   timer-dominated row looks like."
-* C2e → "Four of eleven causes tested, six testable here, five impossible on this
-  kernel — and we say which is which."
+* C2e → "Cgroup memory was measured and is not supported. The eleven causes were not all toggled."

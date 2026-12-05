@@ -57,7 +57,7 @@ def parse_kbest(path):
                 continue
             name, _, value = line.partition(" kbest:,")
             try:
-                out[name.strip()] = float(value.strip()) * 1e9
+                out[name.strip()] = float(value.strip().rstrip(",")) * 1e9
             except ValueError:
                 continue
     return out

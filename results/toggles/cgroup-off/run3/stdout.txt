@@ -1,0 +1,96 @@
+Performing test ref.
+Total test iteration 4000.
+Test took: 0.002531807 seconds
+Performing test cpu.
+Total test iteration 100.
+Test took: 0.878166485 seconds
+Performing test getpid.
+Total test iteration 4000.
+Test took: 0.002642109 seconds
+Performing test context siwtch.
+Total test iteration 400.
+Test took: 7.847814032 seconds
+msg size: 1.
+curr iter limit: 50.
+Performing test send.
+Total test iteration 400.
+Test took: 0.017551047 seconds
+Performing test recv.
+Total test iteration 400.
+Test took: 0.018037876 seconds
+Performing test fork.
+Total test iteration 80.
+Test took: 0.125163960 seconds
+Performing test thr create.
+Total test iteration 200.
+Test took: 0.227693099 seconds
+Performing test big fork.
+Total test iteration 20.
+Test took: 0.198500109 seconds
+file size: 4096.
+Performing test small write.
+Total test iteration 400.
+Test took: 0.007680443 seconds
+Performing test small read.
+Total test iteration 400.
+Test took: 0.001647943 seconds
+Performing test small mmap.
+Total test iteration 400.
+Test took: 0.002467269 seconds
+Performing test small munmap.
+Total test iteration 400.
+Test took: 0.010410659 seconds
+Performing test small page fault.
+Total test iteration 200.
+Test took: 0.003067786 seconds
+file size: 40960.
+Performing test mid write.
+Total test iteration 400.
+Test took: 0.041999163 seconds
+Performing test mid read.
+Total test iteration 400.
+Test took: 0.004259592 seconds
+Performing test mid mmap.
+Total test iteration 400.
+Test took: 0.001737401 seconds
+Performing test mid munmap.
+Total test iteration 400.
+Test took: 0.060434091 seconds
+Performing test mid page fault.
+Total test iteration 200.
+Test took: 0.003902958 seconds
+file size: 4096000.
+Performing test big write.
+Total test iteration 20.
+Test took: 0.299911981 seconds
+Performing test big read.
+Total test iteration 40.
+Test took: 0.065620075 seconds
+Performing test big mmap.
+Total test iteration 400.
+Test took: 0.003528413 seconds
+Performing test big munmap.
+Total test iteration 10.
+Test took: 0.165206572 seconds
+Performing test big page fault.
+Total test iteration 200.
+Test took: 0.005959017 seconds
+Performing test select.
+Total test iteration 400.
+Test took: 0.076763763 seconds
+Performing test poll.
+Total test iteration 400.
+Test took: 0.056384855 seconds
+Performing test epoll.
+Total test iteration 400.
+Test took: 0.022913541 seconds
+Performing test select big.
+Total test iteration 40.
+Test took: 0.222277058 seconds
+Performing test poll big.
+Total test iteration 40.
+Test took: 0.232605872 seconds
+Performing test epoll big.
+Total test iteration 40.
+Test took: 0.866629398 seconds
+Test took: 11.554374542 seconds

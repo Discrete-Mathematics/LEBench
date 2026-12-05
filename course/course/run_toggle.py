@@ -78,7 +78,11 @@ def evidence():
     for line in read_file("/proc/cgroups").splitlines():
         parts = line.split()
         if parts and parts[0] == "memory":
+            ev["cgroup_memory"] = line
             ev["cgroup_disabled"] = parts[-1]
+    if "cgroup_memory" not in ev:
+        ev["cgroup_memory"] = "absent"
+        ev["cgroup_disabled"] = "absent"
 
     # THP
     ev["thp_enabled"] = read_file("/sys/kernel/mm/transparent_hugepage/enabled")
@@ -113,7 +117,7 @@ def parse_kbest(path):
                 continue
             name, _, value = line.partition(" kbest:,")
             try:
-                out[name.strip()] = float(value.strip()) * 1e9
+                out[name.strip()] = float(value.strip().rstrip(",")) * 1e9
             except ValueError:
                 continue
     return out
@@ -126,6 +130,25 @@ def mean_sd(values):
         return mean, 0.0
     var = sum((v - mean) ** 2 for v in values) / (n - 1)
     return mean, var ** 0.5
+
+
+def repo_root():
+    """Directory that contains TEST_DIR, whether this file sits in course/ or course/course/."""
+    candidate = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(4):
+        if os.path.isdir(os.path.join(candidate, "TEST_DIR")):
+            return candidate
+        candidate = os.path.dirname(candidate)
+    return ""
+
+
+def benchmark_argv(binary, release):
+    """Same arguments as course/run_reduced.sh: iteration 0, then the kernel name.
+
+    OS_Eval.c exits without writing a CSV unless argc is 3. A bare exec therefore
+    looks like success (the program returns 0) and produces no log.
+    """
+    return [binary, "0", release]
 
 
 def main():
@@ -141,8 +164,14 @@ def main():
 
     if os.geteuid() != 0:
         sys.exit("run as root: sudo python3 course/run_toggle.py ...")
-    if not os.path.exists(args.binary):
-        sys.exit("binary not found: %s (build it with: make -C course)" % args.binary)
+    root = repo_root()
+    if not root:
+        sys.exit("could not find TEST_DIR above %s" % __file__)
+    os.chdir(root)
+    os.environ["LEBENCH_DIR"] = root + os.sep
+    binary = args.binary if os.path.isabs(args.binary) else os.path.join(root, args.binary)
+    if not os.path.exists(binary):
+        sys.exit("binary not found: %s (gcc -O0 -pthread -o course/sweep_bench course/OS_Eval_reduced.c)" % binary)
 
     dest = os.path.join(args.outdir, args.label)
     os.makedirs(dest, exist_ok=True)
@@ -170,9 +199,24 @@ def main():
         stdout_path = os.path.join(run_dir, "stdout.txt")
         stderr_path = os.path.join(run_dir, "stderr.txt")
 
+        for stale in (
+            "output.%s.csv" % ev["kernel"],
+            "output_file.csv",
+            "new_output_file.csv",
+            os.path.join("TEST_DIR", "socket"),
+        ):
+            if os.path.exists(stale):
+                os.remove(stale)
+        os.makedirs("TEST_DIR", exist_ok=True)
+
         started = time.time()
         with open(stdout_path, "w") as out, open(stderr_path, "w") as err:
-            proc = subprocess.Popen([args.binary], stdout=out, stderr=err)
+            proc = subprocess.Popen(
+                benchmark_argv(binary, ev["kernel"]),
+                cwd=root,
+                stdout=out,
+                stderr=err,
+            )
             try:
                 code = proc.wait(timeout=args.timeout)
             except subprocess.TimeoutExpired:

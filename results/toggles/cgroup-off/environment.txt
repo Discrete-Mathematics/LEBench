@@ -1,0 +1,25 @@
+cfg_CONFIG_MEMCG: CONFIG_MEMCG=y
+cfg_CONFIG_PAGE_TABLE_ISOLATION: CONFIG_PAGE_TABLE_ISOLATION=y
+cfg_CONFIG_RETPOLINE: CONFIG_RETPOLINE=y
+cfg_CONFIG_TRANSPARENT_HUGEPAGE: CONFIG_TRANSPARENT_HUGEPAGE=y
+cgroup_disabled: 0
+cgroup_memory: memory	0	1	0
+cmdline: BOOT_IMAGE=/boot/vmlinuz-4.4.0-210-generic root=UUID=3984d9d0-fbe8-49bf-9bf9-95cd695fd9a3 ro quiet cgroup_disable=memory
+cpu: 13th Gen Intel(R) Core(TM) i7-13700H
+date_utc: 2026-12-05T11:57:30Z
+fault_around_bytes: 65536
+gcc: gcc (Ubuntu 5.4.0-6ubuntu1~16.04.12) 5.4.0 20160609
+indirect_thunks: 60
+kernel: 4.4.0-210-generic
+nproc: 2
+thp_defrag: [always] madvise never
+thp_enabled: always [madvise] never
+vuln_itlb_multihit: Not affected
+vuln_l1tf: Not affected
+vuln_mds: Not affected
+vuln_meltdown: Not affected
+vuln_spec_store_bypass: Vulnerable
+vuln_spectre_v1: Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+vuln_spectre_v2: Mitigation: Enhanced IBRS, IBPB: kernel-off, RSB filling
+vuln_srbds: Not affected
+vuln_tsx_async_abort: Not affected
